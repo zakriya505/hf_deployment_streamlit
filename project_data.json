@@ -2,15 +2,7 @@
   "project": {
     "title": "Building a Bilingual (Urdu-English) Compact Language Model",
     "subtitle": "Continual Pre-Training and Instruction Tuning of Qwen2.5-0.5B",
-    "course": "Semester Group Project",
-    "date": "December 2026",
-    "team": [
-      {"name": "Muhammad Hassan", "id": "453837", "role": "CPT Data Engineering Lead"},
-      {"name": "Hamza Sultan", "id": "458446", "role": "Continual Pre-Training Lead"},
-      {"name": "Mahad Jawad", "id": "453833", "role": "Supervised Fine-Tuning Lead"},
-      {"name": "Muhammad Ahmad", "id": "479599", "role": "Evaluation and Ablation Lead"},
-      {"name": "Zakriya Mansoor", "id": "458368", "role": "Demo, Deployment and Report Lead"}
-    ]
+    "date": "December 2026"
   },
   "hero_stats": [
     {"value": "187,948", "label": "Urdu CPT documents", "note": "cleaned train split"},
@@ -19,11 +11,11 @@
     {"value": "60", "label": "Evaluation prompts", "note": "30 bilingual pairs, 3 tasks"}
   ],
   "pipeline": [
-    {"stage": "Stage 1", "title": "Data curation", "owner": "Member 1", "name": "Muhammad Hassan", "text": "Cleaned and deduplicated the Urdu corpus, streamed English replay data, built four CPT mixes, and curated bilingual ChatML SFT data."},
-    {"stage": "Stage 2", "title": "Continual pre-training", "owner": "Member 2", "name": "Hamza Sultan", "text": "Trained Qwen2.5-0.5B with LoRA next-token prediction on the 100/0, 75/25, 50/50 and 80/20 Urdu/English mixes and logged loss curves."},
-    {"stage": "Stage 3", "title": "Supervised fine-tuning", "owner": "Member 3", "name": "Mahad Jawad", "text": "Fine-tuned the best 80/20 CPT checkpoint and the untouched base model with trl SFTTrainer using a standard ChatML template."},
-    {"stage": "Stage 4", "title": "Evaluation and ablation", "owner": "Member 4", "name": "Muhammad Ahmad", "text": "Measured Urdu and English perplexity and scored 60 bilingual prompts with a blind LLM judge to answer research questions Q1 and Q2."},
-    {"stage": "Stage 5", "title": "Demo, deployment and report", "owner": "Member 5", "name": "Zakriya Mansoor", "text": "Built the Streamlit demo, prepared the Hugging Face deployment package for the merged model, and compiled this technical report."}
+    {"stage": "Stage 1", "title": "Data curation", "text": "Cleaned and deduplicated the Urdu corpus, streamed English replay data, built four CPT mixes, and curated bilingual ChatML SFT data."},
+    {"stage": "Stage 2", "title": "Continual pre-training", "text": "Trained Qwen2.5-0.5B with LoRA next-token prediction on the 100/0, 75/25, 50/50 and 80/20 Urdu/English mixes and logged loss curves."},
+    {"stage": "Stage 3", "title": "Supervised fine-tuning", "text": "Fine-tuned the best 80/20 CPT checkpoint and the untouched base model with trl SFTTrainer using a standard ChatML template."},
+    {"stage": "Stage 4", "title": "Evaluation and ablation", "text": "Measured Urdu and English perplexity and scored 60 bilingual prompts with a blind LLM judge to answer research questions Q1 and Q2."},
+    {"stage": "Stage 5", "title": "Application and deployment", "text": "Built the Streamlit application, prepared the Hugging Face deployment package for the merged model, and compiled the technical report."}
   ],
   "dataset": {
     "rows": [
@@ -110,7 +102,7 @@
     "All SFT responses hit the 192-token limit, so true quality is underestimated and stop-token behaviour must be fixed before deployment."
   ],
   "deployment": {
-    "model_path": "member5/cpt_sft/merged",
+    "model_path": "cpt_sft/merged",
     "model_size": "1.98 GB (float32, full merged weights)",
     "model_files": ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "generation_config.json", "chat_template.jinja", "README.md (model card)"],
     "space_files": ["app.py", "requirements.txt", "README.md", "sample_prompts.json", "project_data.json"],
@@ -118,28 +110,18 @@
       {"name": "MODEL_ID", "meaning": "Merged model repo id or local folder. Recommended value is your Hugging Face repo for the merged CPT+SFT model."},
       {"name": "ADAPTER_ID", "meaning": "LoRA adapter repo id or local folder, used only when MODEL_ID is empty."},
       {"name": "BASE_MODEL", "meaning": "Base model for adapter mode. Default: Qwen/Qwen2.5-0.5B."},
-      {"name": "FALLBACK_MODEL", "meaning": "Model for interface testing when no project model is set. Default: Qwen/Qwen2.5-0.5B-Instruct."},
+      {"name": "FALLBACK_MODEL", "meaning": "Model used when no trained model is configured. Default: Qwen/Qwen2.5-0.5B-Instruct."},
       {"name": "MAX_HISTORY_TURNS", "meaning": "Number of previous user/assistant pairs kept in the prompt. Default: 4."}
     ]
   },
-  "hci": [
-    {"principle": "Visibility of system status", "how": "Model badge, load spinner, generation timer, token count, truncation note and clear device label."},
-    {"principle": "Match between system and real world", "how": "Bilingual labels, automatic right-to-left Urdu rendering and familiar QA, summary and translation tasks."},
-    {"principle": "User control and freedom", "how": "Clear conversation with confirmation, regenerate reply, reset settings, editable system prompt and transcript download."},
-    {"principle": "Consistency and standards", "how": "One control layout, stable labels, standard chat pattern and one visual language across all tabs."},
-    {"principle": "Error prevention", "how": "Input length cap, sampling presets, safe temperature range and clear guidance on model limits."},
-    {"principle": "Recognition rather than recall", "how": "One-click example prompts, visible settings, project summary tabs and readable result tables."},
-    {"principle": "Help and documentation", "how": "Inline help on every control, how-to-use notes, method details and limitations in the interface."},
-    {"principle": "Accessibility", "how": "High contrast black on white, readable font size, keyboard focus outlines, automatic text direction and plain language."}
-  ],
-  "demo_features": [
+  "features": [
     "Chat interface with automatic Urdu and English language direction",
-    "Model badge showing local merged model, Hub model or fallback state",
+    "Model status card showing local merged model, Hub model or fallback state",
     "Sampling presets plus temperature, top-p, max tokens, repetition penalty and history controls",
     "Editable system prompt with reset",
     "One-click example prompts for QA, summarization, translation and math",
     "Generation feedback with elapsed time, token count and token-limit warning",
     "Regenerate reply, clear conversation with confirmation and transcript download",
-    "Project overview, evaluation results, failure analysis and deployment tabs inside the demo"
+    "Overview, evaluation, colored charts and deployment views"
   ]
 }
